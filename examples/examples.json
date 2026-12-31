@@ -1,0 +1,74 @@
+[
+ {
+  "folder": "missing-middle",
+  "title": "The server forgot a file",
+  "case": "webpki::cryptographydotio-chain-missing-intermediate",
+  "site": "cryptography.io",
+  "at": "2023-07-10T00:00:00+00:00",
+  "expected": "FAILURE"
+ },
+ {
+  "folder": "wrong-name",
+  "title": "A star that reaches too far",
+  "case": "webpki::san::wildcard-match-across-labels-san",
+  "site": "foo.bar.example.com",
+  "at": null,
+  "expected": "FAILURE"
+ },
+ {
+  "folder": "no-names",
+  "title": "Only the old common name",
+  "case": "webpki::san::no-san",
+  "site": "example.com",
+  "at": null,
+  "expected": "FAILURE"
+ },
+ {
+  "folder": "expired-root",
+  "title": "The root ran out",
+  "case": "rfc5280::validity::expired-root",
+  "site": "example.com",
+  "at": "2022-01-01T00:00:00+00:00",
+  "expected": "FAILURE"
+ },
+ {
+  "folder": "forbidden-name",
+  "title": "Issued outside its area",
+  "case": "rfc5280::nc::permitted-dns-mismatch",
+  "site": "not-example.com",
+  "at": null,
+  "expected": "FAILURE"
+ },
+ {
+  "folder": "too-deep",
+  "title": "One issuer too many",
+  "case": "pathlen::intermediate-violates-pathlen-0",
+  "site": "example.com",
+  "at": null,
+  "expected": "FAILURE"
+ },
+ {
+  "folder": "cancelled",
+  "title": "Cancelled by its issuer",
+  "case": "rfc5280::crl::revocation-date-in-future",
+  "site": "example.com",
+  "at": "2024-01-01T00:00:00+00:00",
+  "expected": "FAILURE"
+ },
+ {
+  "folder": "wrong-purpose",
+  "title": "Made for something else",
+  "case": "rfc5280::eku::ee-wrong-eku",
+  "site": "example.com",
+  "at": null,
+  "expected": "FAILURE"
+ },
+ {
+  "folder": "real-site",
+  "title": "A real site that passes",
+  "case": "webpki::cryptographydotio-chain",
+  "site": "cryptography.io",
+  "at": "2023-07-10T00:00:00+00:00",
+  "expected": "SUCCESS"
+ }
+]

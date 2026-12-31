@@ -1,0 +1,1340 @@
+{
+ "part": "held_out",
+ "score": {
+  "cases": 120,
+  "should fail": 82,
+  "certwhy right": 107,
+  "certwhy wrongly accepted": 2,
+  "certwhy wrongly refused": 11,
+  "certwhy, hard stops only right": 82,
+  "certwhy, hard stops only wrongly accepted": 36,
+  "certwhy, hard stops only wrongly refused": 2,
+  "openssl right": 89,
+  "openssl wrongly accepted": 25,
+  "openssl wrongly refused": 6,
+  "should pass": 38
+ },
+ "reason": {
+  "cases with a cited section": 31,
+  "first reason is in a cited section": 23,
+  "any reason is in a cited section": 25
+ },
+ "rows": [
+  {
+   "id": "cve::cve-2025-61727",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-intermediate-pathlen-None\" forbids dns bar.example.com, and this certificate has dns *.example.com.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are *.example.com."
+   ]
+  },
+  {
+   "id": "pathlen::ee-with-intermediate-pathlen-0",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "pathlen::ee-with-intermediate-pathlen-1",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "pathlen::ee-with-intermediate-pathlen-2",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "pathlen::validation-ignores-pathlen-in-leaf",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unsuitable certificate purpose",
+   "reasons": [
+    "wrong-key-use (RFC 5280 4.2.1.3): keyUsage allows only keyCertSign. A connection needs digitalSignature.",
+    "web-leaf-ca (Browser forum rules 7.1.2.7.8): basicConstraints says cA is TRUE. It must be FALSE.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'x509-limbo-intermediate-pathlen-0'. The names are example.com.",
+    "web-purpose-missing (Browser forum rules 7.1.2.7.10): extKeyUsage is missing."
+   ]
+  },
+  {
+   "id": "pathlen::intermediate-pathlen-too-long",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "path length constraint exceeded",
+   "reasons": [
+    "too-deep (RFC 5280 4.2.1.9): It allows 0 CA certificates below it. This chain has 1.",
+    "too-deep (RFC 5280 4.2.1.9): It allows 1 CA certificates below it. This chain has 2."
+   ]
+  },
+  {
+   "id": "pathlen::self-issued-certs-pathlen",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "pathlen::max-chain-depth-1",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "pathological::intermediate-cycle-distinct-cas-max-depth",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": [
+    "issuer-missing (RFC 5280 6.1): It was issued by \"intermediate-cycle-distinct-ca1\", and no such certificate was given."
+   ]
+  },
+  {
+   "id": "pathological::intermediate-cycle-same-logical-ca",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": [
+    "not-trusted (RFC 5280 6.1): \"intermediate-cycle-same-logical-ca\" signed itself and is not in the trusted set.",
+    "web-root-aki (Browser forum rules 7.1.2.1.3): It must be the same as the root's own key identifier."
+   ]
+  },
+  {
+   "id": "pathological::nc-dos-1",
+   "expected": "fail",
+   "certwhy": "pass",
+   "openssl": "fail",
+   "openssl says": "unspecified certificate verification error",
+   "reasons": []
+  },
+  {
+   "id": "pathological::nc-dos-2",
+   "expected": "fail",
+   "certwhy": "pass",
+   "openssl": "fail",
+   "openssl says": "unspecified certificate verification error",
+   "reasons": []
+  },
+  {
+   "id": "pathological::nc-dos-3",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unspecified certificate verification error",
+   "reasons": [
+    "no-names (RFC 5280 4.2.1.6): You asked for t0.test, and subjectAltName holds no name to compare. The common name says 't0.test', which programs ignore."
+   ]
+  },
+  {
+   "id": "pathological::pathological-chain-distinct-subject-distinct-key",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "self-signed certificate in certificate chain",
+   "reasons": [
+    "issuer-missing (RFC 5280 6.1): It was issued by \"Pathological CA #99\", and no such certificate was given."
+   ]
+  },
+  {
+   "id": "pathological::pathological-chain-same-subject-distinct-key",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "self-signed certificate in certificate chain",
+   "reasons": [
+    "bad-signature (RFC 5280 6.1.3): \"Pathological CA\" is named as its issuer, but the signature does not match the issuer's key.",
+    "ski-missing (RFC 5280 4.2.1.2): Every CA certificate must have one.",
+    "ski-missing (RFC 5280 4.2.1.2): Every CA certificate must have one.",
+    "ski-missing (RFC 5280 4.2.1.2): Every CA certificate must have one.",
+    "ski-missing (RFC 5280 4.2.1.2): Every CA certificate must have one."
+   ]
+  },
+  {
+   "id": "pathological::pathological-chain-distinct-subject-same-key",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "self-signed certificate in certificate chain",
+   "reasons": [
+    "issuer-missing (RFC 5280 6.1): It was issued by \"Pathological CA #99\", and no such certificate was given."
+   ]
+  },
+  {
+   "id": "rfc5280::aki::leaf-missing-aki",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "Missing Authority Key Identifier",
+   "reasons": [
+    "aki-missing (RFC 5280 4.2.1.1): Every certificate that another key signed must name that key."
+   ],
+   "cited": [
+    "4.2.1.1"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::aki::intermediate-missing-aki",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "Missing Authority Key Identifier",
+   "reasons": [
+    "aki-missing (RFC 5280 4.2.1.1): Every certificate that another key signed must name that key."
+   ],
+   "cited": [
+    "4.2.1.1"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::aki::self-signed-root-missing-aki",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::crl::revoked-certificate-with-crl",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "certificate revoked",
+   "reasons": [
+    "revoked (RFC 5280 6.3.3): Its serial number 7037335de863732c2acc16b32ed745de3ef2bdbf is on the list, dated 31 December 2023 00:00:00 UTC."
+   ]
+  },
+  {
+   "id": "rfc5280::crl::certificate-not-on-crl",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::crl::crlnumber-critical",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unhandled critical CRL extension",
+   "reasons": [
+    "list-number (RFC 5280 5.2.3): cRLNumber is marked critical. It must not be."
+   ],
+   "cited": [
+    "5.2.3"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::crl::crl-invalid-signature",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "CRL signature failure",
+   "reasons": [
+    "list-signature (RFC 5280 6.3.3): The list from \"x509-limbo-root\": the signature does not match the issuer's key."
+   ],
+   "cited": [
+    "6.3.3"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::crl::crl-empty",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::crl::crl-very-large",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::crl::crl-unknown-critical-extension",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unhandled critical CRL extension",
+   "reasons": [
+    "list-damaged (RFC 5280 5.1): The list has an unknown must-understand part, 1.3.6.1.4.1.55738.666.1."
+   ]
+  },
+  {
+   "id": "rfc5280::crl::entry-unknown-critical-extension",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unhandled critical CRL extension",
+   "reasons": [
+    "revoked (RFC 5280 6.3.3): Its serial number 7b2dc2da06d8f9ec4db0634b45c95505159231d8 is on the list, dated 31 December 2023 00:00:00 UTC.",
+    "list-damaged (RFC 5280 5.1): An entry on the list has an unknown must-understand part."
+   ]
+  },
+  {
+   "id": "rfc5280::crl::entry-unknown-noncritical-extension",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "certificate revoked",
+   "reasons": [
+    "revoked (RFC 5280 6.3.3): Its serial number 213e281fd357b923881303ec49ee1de905c66bdb is on the list, dated 31 December 2023 00:00:00 UTC."
+   ]
+  },
+  {
+   "id": "rfc5280::crl::this-update-in-future",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "CRL is not yet valid",
+   "reasons": [
+    "list-old (RFC 5280 6.3.3): The list is dated 2 January 2024 00:00:00 UTC, which is still to come."
+   ]
+  },
+  {
+   "id": "rfc5280::crl::next-update-in-past",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "CRL has expired",
+   "reasons": [
+    "list-old (RFC 5280 6.3.3): A new list was due on 2 December 2023 00:00:00 UTC."
+   ]
+  },
+  {
+   "id": "rfc5280::crl::revocation-date-before-not-before",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "certificate revoked",
+   "reasons": [
+    "revoked (RFC 5280 6.3.3): Its serial number 3d8a729bdc9161da7055c40d003859089c58b46d is on the list, dated 2 November 2023 00:00:00 UTC."
+   ]
+  },
+  {
+   "id": "rfc5280::eku::ee-without-eku",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-purpose-missing (Browser forum rules 7.1.2.7.10): extKeyUsage is missing."
+   ]
+  },
+  {
+   "id": "rfc5280::eku::ee-eku-empty",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unsuitable certificate purpose",
+   "reasons": [
+    "damaged-part (RFC 5280 4.2): extKeyUsage has an empty list."
+   ],
+   "cited": [
+    "4.2.1.12"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::nc::excluded-dns-match",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "excluded subtree violation",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-intermediate-pathlen-None\" forbids dns example.com, and this certificate has dns example.com."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::permitted-dns-match-noncritical",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "limits-not-critical (RFC 5280 4.2.1.10): They must be critical, so that no program skips them."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::permitted-dns-match-more",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are foo.bar.example.com."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::excluded-ipv4-match",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "excluded subtree violation",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-root\" forbids ip 192.0.2.0/24, and this certificate has ip 192.0.2.1.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are 192.0.2.1."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::permitted-ipv4-match",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are 192.0.2.1."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::permitted-ipv6-match",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are ::1."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::permitted-dn-match",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-name-kind (Browser forum rules 7.1.2.7.12): It lists names of type dn. Only dns and ip are allowed.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'foo'. The names are none."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::excluded-dn-match-sub-mismatch",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "hostname mismatch",
+   "reasons": [
+    "no-names (RFC 5280 4.2.1.6): You asked for example.com, and subjectAltName holds no name to compare. The common name says 'foo', which programs ignore.",
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-root\" forbids dn foo, and this certificate has dn foo.",
+    "web-name-kind (Browser forum rules 7.1.2.7.12): It lists names of type dn. Only dns and ip are allowed.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'foo'. The names are none."
+   ],
+   "cited": [
+    "4.2.1.10"
+   ],
+   "first": false
+  },
+  {
+   "id": "rfc5280::nc::excluded-self-issued-leaf",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "permitted subtree violation",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-root\" allows only dns example.com, and this certificate has dns not-example.com.",
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-root\" allows only dns example.com, and this certificate has dns not-example.com."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::invalid-dnsname-wildcard",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "permitted subtree violation",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-root\" allows only dns *.example.com, and this certificate has dns foo.example.com.",
+    "limit-damaged (RFC 5280 4.2.1.10): The permitted dns name '*.example.com' has a star somewhere else than as the whole first part.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are foo.example.com."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::invalid-ipv4-address",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unsupported or invalid name syntax",
+   "reasons": [
+    "limit-damaged (RFC 5280 4.2.1.10): nameConstraints has an IP address range of 4 bytes.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are 127.0.0.1."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::not-allowed-in-ee-noncritical",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "limits-on-leaf (RFC 5280 4.2.1.10): Only a CA may have name limits.",
+    "web-leaf-limits (Browser forum rules 7.1.2.7.6): nameConstraints must not be there."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::not-allowed-in-ee-critical",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "limits-on-leaf (RFC 5280 4.2.1.10): Only a CA may have name limits.",
+    "web-leaf-limits (Browser forum rules 7.1.2.7.6): nameConstraints must not be there."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::intermediate-san-within-own-excluded-subtrees",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are www.example.com."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::restrictive-permits-in-intermediates-widens",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "permitted subtree violation",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-intermediate-pathlen-None\" allows only dns bar.example.com, and this certificate has dns foo.example.com.",
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-intermediate-pathlen-None\" allows only dns bar.example.com, and this certificate has dns example.com.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are foo.example.com."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::nc-permits-invalid-email-san",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "bad-name (RFC 5280 4.2.1.6): 'invalid@address@example.com' is not a mail address."
+   ]
+  },
+  {
+   "id": "rfc5280::nc::nc-forbids-alternate-chain-ica",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::nc::nc-forbids-same-chain-ica",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "fail",
+   "openssl says": "excluded subtree violation",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::nc::nc-permits-email-exact",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::nc::nc-permits-email-domain",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::nc::nc-permits-email-literal-asterisk-exact-match",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::nc::nc-permits-email-literal-asterisk-rejects-user",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "permitted subtree violation",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-intermediate-pathlen-None\" allows only email *@example.com, and this certificate has email user@example.com."
+   ],
+   "cited": [
+    "4.2.1.10"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::nc::nc-permits-email-literal-asterisk-rejects-subdomain",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "permitted subtree violation",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-intermediate-pathlen-None\" allows only email *@example.com, and this certificate has email *@subdomain.example.com."
+   ],
+   "cited": [
+    "4.2.1.10"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::nc::nc-permits-email-literal-mid-asterisk",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::nc::nc-permits-uri-subdomains-rejects-apex",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "permitted subtree violation",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-intermediate-pathlen-None\" allows only uri .example.com, and this certificate has uri https://example.com/not-allowed.",
+    "web-name-kind (Browser forum rules 7.1.2.7.12): It lists names of type uri. Only dns and ip are allowed."
+   ],
+   "cited": [
+    "4.2.1.10"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::nc::nc-forbids-dnsname-wildcard-san",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "name-forbidden (RFC 5280 4.2.1.10): \"x509-limbo-intermediate-pathlen-None\" forbids dns bar.example.com, and this certificate has dns *.example.com.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are *.example.com."
+   ]
+  },
+  {
+   "id": "rfc5280::san::malformed",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": [
+    "bad-name (RFC 5280 4.2.1.6): subjectAltName has the data ends too early."
+   ]
+  },
+  {
+   "id": "rfc5280::san::noncritical-with-empty-subject",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "Subject empty and Subject Alt Name extension not critical",
+   "reasons": [
+    "names-not-critical (RFC 5280 4.2.1.6): With an empty subject, the names must be marked critical."
+   ]
+  },
+  {
+   "id": "rfc5280::san::underscore-dns",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "bad-name (RFC 5280 4.2.1.6): 'foo_bar.example.com' has a part that is not allowed: 'foo_bar'.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are foo_bar.example.com."
+   ],
+   "cited": [
+    "4.2.1.6"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::serial::too-long",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "serial (RFC 5280 4.1.2.2): The serial number is 23 bytes long. The limit is 20."
+   ]
+  },
+  {
+   "id": "rfc5280::serial::zero",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "serial (RFC 5280 4.1.2.2): The serial number is zero. It must be above zero."
+   ]
+  },
+  {
+   "id": "rfc5280::ski::intermediate-missing-ski",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "Missing Subject Key Identifier",
+   "reasons": [
+    "ski-missing (RFC 5280 4.2.1.2): Every CA certificate must have one."
+   ],
+   "cited": [
+    "4.2.1.2",
+    "4.2.1.9"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::validity::expired-intermediate",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "certificate has expired",
+   "reasons": [
+    "expired (RFC 5280 4.1.2.5): It ended on 1 January 2020 00:00:00 UTC. The check was for 1 January 2022 00:00:00 UTC."
+   ]
+  },
+  {
+   "id": "rfc5280::validity::expired-leaf",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "certificate has expired",
+   "reasons": [
+    "expired (RFC 5280 4.1.2.5): It ended on 1 January 2021 00:00:00 UTC. The check was for 1 January 2022 00:00:00 UTC."
+   ]
+  },
+  {
+   "id": "rfc5280::validity::notbefore-exact",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::validity::notbefore-fractional",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "certificate is not yet valid",
+   "reasons": [
+    "not-yet (RFC 5280 4.1.2.5): It starts on 1 March 2024 00:00:01 UTC. The check was for 1 March 2024 00:00:00 UTC.",
+    "not-yet (RFC 5280 4.1.2.5): It starts on 1 March 2024 00:00:01 UTC. The check was for 1 March 2024 00:00:00 UTC.",
+    "not-yet (RFC 5280 4.1.2.5): It starts on 1 March 2024 00:00:01 UTC. The check was for 1 March 2024 00:00:00 UTC."
+   ]
+  },
+  {
+   "id": "rfc5280::validity::expired-5-seconds",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "certificate has expired",
+   "reasons": [
+    "expired (RFC 5280 4.1.2.5): It ended on 1 April 2024 00:00:00 UTC. The check was for 1 April 2024 00:00:05 UTC.",
+    "expired (RFC 5280 4.1.2.5): It ended on 1 April 2024 00:00:00 UTC. The check was for 1 April 2024 00:00:05 UTC.",
+    "expired (RFC 5280 4.1.2.5): It ended on 1 April 2024 00:00:00 UTC. The check was for 1 April 2024 00:00:05 UTC."
+   ]
+  },
+  {
+   "id": "rfc5280::ee-empty-issuer",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": [
+    "issuer-missing (RFC 5280 6.1): It was issued by \"(no name)\", and no such certificate was given.",
+    "no-issuer-name (RFC 5280 4.1.2.4): The issuer field is empty.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'empty-issuer'. The names are example.com."
+   ]
+  },
+  {
+   "id": "rfc5280::unknown-critical-extension-ee",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unhandled critical extension",
+   "reasons": [
+    "unknown-critical (RFC 5280 4.2): The part 1.3.6.1.4.1.55738.666.1 is marked critical, so a program that does not know it must refuse."
+   ],
+   "cited": [
+    "1.3.6.1.4.1.55738.666.1"
+   ],
+   "first": false
+  },
+  {
+   "id": "rfc5280::unknown-critical-extension-root",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unhandled critical extension",
+   "reasons": [
+    "unknown-critical (RFC 5280 4.2): The part 1.3.6.1.4.1.55738.666.1 is marked critical, so a program that does not know it must refuse."
+   ],
+   "cited": [
+    "1.3.6.1.4.1.55738.666.1"
+   ],
+   "first": false
+  },
+  {
+   "id": "rfc5280::unknown-critical-extension-unrelated-root",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::unknown-critical-extension-unrelated-intermediate",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "rfc5280::unknown-critical-extension-intermediate",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unhandled critical extension",
+   "reasons": [
+    "unknown-critical (RFC 5280 4.2): The part 1.3.6.1.4.1.55738.666.1 is marked critical, so a program that does not know it must refuse."
+   ],
+   "cited": [
+    "1.3.6.1.4.1.55738.666.1"
+   ],
+   "first": false
+  },
+  {
+   "id": "rfc5280::chain-untrusted-root",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "self-signed certificate in certificate chain",
+   "reasons": [
+    "not-trusted (RFC 5280 6.1): \"x509-limbo-root\" signed itself and is not in the trusted set."
+   ]
+  },
+  {
+   "id": "rfc5280::intermediate-ca-without-ca-bit",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "invalid CA certificate",
+   "reasons": [
+    "not-a-ca (RFC 5280 4.2.1.9): It signed another certificate, but basicConstraints says cA is FALSE.",
+    "sign-without-ca (RFC 5280 4.2.1.9): keyUsage has keyCertSign, but basicConstraints does not say CA."
+   ],
+   "cited": [
+    "4.2.1.9"
+   ],
+   "first": true
+  },
+  {
+   "id": "rfc5280::intermediate-ca-missing-basic-constraints",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": [
+    "issuer-missing (RFC 5280 6.1): It was issued by \"x509-limbo-intermediate-pathlen-None\", and no such certificate was given."
+   ],
+   "cited": [
+    "4.2.1.9"
+   ],
+   "first": false
+  },
+  {
+   "id": "rfc5280::duplicate-extensions",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": [
+    "repeated-part (RFC 5280 4.2): subjectAltName is there more than once."
+   ]
+  },
+  {
+   "id": "rfc5280::mismatching-signature-algorithm",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "cert info signature and signature algorithm mismatch",
+   "reasons": [
+    "bad-signature (RFC 5280 6.1.3): \"R3\" is named as its issuer, but the signature does not match the issuer's key.",
+    "alg-differs (RFC 5280 4.1.1.2): The signed part names one signature method, the outside another."
+   ]
+  },
+  {
+   "id": "rfc5280::ca-as-leaf",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unsuitable certificate purpose",
+   "reasons": [
+    "wrong-key-use (RFC 5280 4.2.1.3): keyUsage allows only keyCertSign. A connection needs digitalSignature.",
+    "web-leaf-ca (Browser forum rules 7.1.2.7.8): basicConstraints says cA is TRUE. It must be FALSE.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'x509-limbo-intermediate-pathlen-None'. The names are ca.example.com.",
+    "web-purpose-missing (Browser forum rules 7.1.2.7.10): extKeyUsage is missing."
+   ]
+  },
+  {
+   "id": "rfc9881::ml-dsa-44",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": []
+  },
+  {
+   "id": "rfc9881::ml-dsa-87",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": []
+  },
+  {
+   "id": "rfc9881::ml-dsa-44-bad-signature",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": [
+    "bad-signature (RFC 5280 6.1.3): \"x509-limbo-root\" is named as its issuer, but the signature does not match the issuer's key."
+   ]
+  },
+  {
+   "id": "rfc9881::ml-dsa-44-key-agreement",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get local issuer certificate",
+   "reasons": [
+    "key-use-mldsa (RFC 9881 5): An ML-DSA-44 key cannot be used for keyAgreement."
+   ]
+  },
+  {
+   "id": "webpki::aki::root-with-aki-all-fields",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get issuer certificate",
+   "reasons": [
+    "web-root-aki (Browser forum rules 7.1.2.1.3): It must hold the key identifier and nothing else."
+   ],
+   "cited": [
+    "7.1.2.1.3"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::aki::root-with-aki-ski-mismatch",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unable to get issuer certificate",
+   "reasons": [
+    "web-root-aki (Browser forum rules 7.1.2.1.3): It must be the same as the root's own key identifier."
+   ]
+  },
+  {
+   "id": "webpki::cn::ipv6-uppercase-mismatch",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is '2001:DB8::8A2E:370:7334'. The names are 2001:db8::8a2e:370:7334."
+   ],
+   "cited": [
+    "7.1.4.3"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::cn::ipv6-uncompressed-mismatch",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is '2001:0db8:0000:0000:0000:0000:0000:0001'. The names are 2001:db8::1."
+   ],
+   "cited": [
+    "7.1.4.3"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::cn::utf8-vs-punycode-mismatch",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'test-\u6e2c\u8a66.com'. The names are xn--test--wg5h0h.com."
+   ],
+   "cited": [
+    "7.1.4.3"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::cn::case-mismatch",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'Example.COM'. The names are example.com."
+   ],
+   "cited": [
+    "7.1.4.3"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::eku::ee-anyeku",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-purpose-extra (Browser forum rules 7.1.2.7.10): It lists anyExtendedKeyUsage."
+   ],
+   "cited": [
+    "7.1.2.7.10"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::eku::ee-without-eku",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-purpose-missing (Browser forum rules 7.1.2.7.10): extKeyUsage is missing."
+   ],
+   "cited": [
+    "7.1.2.7.6"
+   ],
+   "first": false
+  },
+  {
+   "id": "webpki::eku::root-has-eku",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-root-purpose (Browser forum rules 7.1.2.1.2): A root must not have extKeyUsage."
+   ],
+   "cited": [
+    "7.1.2.1.2"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::nc::permitted-dns-match-noncritical",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "webpki::nc::nc-permits-dns-san-pattern",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are *.example.com."
+   ]
+  },
+  {
+   "id": "webpki::san::exact-localhost-ip-san",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are 127.0.0.1."
+   ]
+  },
+  {
+   "id": "webpki::san::mismatch-domain-san",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "hostname mismatch",
+   "reasons": [
+    "name-mismatch (RFC 9525 6.3): You asked for example2.com. It lists example.com."
+   ],
+   "cited": [
+    "6.4.1"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::san::public-suffix-wildcard-san",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "hostname mismatch",
+   "reasons": [
+    "web-wildcard (Browser forum rules 3.2.2.6): '*.com' would cover every site under .com.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are *.com."
+   ]
+  },
+  {
+   "id": "webpki::san::unicode-emoji-san",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "hostname mismatch",
+   "reasons": [
+    "bad-name (RFC 5280 4.2.1.6): subjectAltName has a dns name with letters outside ASCII."
+   ]
+  },
+  {
+   "id": "webpki::san::san-critical-with-nonempty-subject",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-names-critical (Browser forum rules 7.1.2.7.12): It may only be critical when the subject is empty.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'something-else'. The names are example.com."
+   ],
+   "cited": [
+    "4.2.1.6"
+   ],
+   "first": false
+  },
+  {
+   "id": "webpki::san::san-wildcard-only",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "hostname mismatch",
+   "reasons": [
+    "name-mismatch (RFC 9525 6.3): You asked for example.com. It lists *.",
+    "web-wildcard (Browser forum rules 3.2.2.6): '*' has a star somewhere else than as the whole first part.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are *."
+   ]
+  },
+  {
+   "id": "webpki::san::san-wildcard-only-tld",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "hostname mismatch",
+   "reasons": [
+    "name-mismatch (RFC 9525 6.3): You asked for com. It lists *.",
+    "web-wildcard (Browser forum rules 3.2.2.6): '*' has a star somewhere else than as the whole first part.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'example.com'. The names are *."
+   ]
+  },
+  {
+   "id": "webpki::malformed-aia",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "damaged-part (RFC 5280 4.2): authorityInfoAccess has the data ends too early."
+   ]
+  },
+  {
+   "id": "webpki::forbidden-p192-root",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-weak-key (Browser forum rules 6.1.5): It is an EC key on P-192. P-256, P-384 and P-521 are allowed."
+   ]
+  },
+  {
+   "id": "webpki::forbidden-dsa-root",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-weak-key (Browser forum rules 6.1.5): It is a key of type DSA.",
+    "web-weak-signature (Browser forum rules 7.1.3.2): It is signed using DSA with SHA-256."
+   ]
+  },
+  {
+   "id": "webpki::forbidden-dsa-leaf",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-weak-key (Browser forum rules 6.1.5): It is a key of type DSA."
+   ]
+  },
+  {
+   "id": "webpki::forbidden-weak-rsa-key-in-root",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-weak-key (Browser forum rules 6.1.5): It is an RSA key of 1024 bits. At least 2048 are needed."
+   ],
+   "cited": [
+    "6.1.5"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::forbidden-weak-rsa-in-leaf",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-weak-key (Browser forum rules 6.1.5): It is an RSA key of 1024 bits. At least 2048 are needed."
+   ],
+   "cited": [
+    "6.1.5"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::forbidden-rsa-not-divisible-by-8-in-root",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-weak-key (Browser forum rules 6.1.5): It is an RSA key of 2052 bits, which is not a multiple of 8."
+   ],
+   "cited": [
+    "6.1.5"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::forbidden-rsa-key-not-divisible-by-8-in-leaf",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "web-weak-key (Browser forum rules 6.1.5): It is an RSA key of 2052 bits, which is not a multiple of 8."
+   ],
+   "cited": [
+    "6.1.5"
+   ],
+   "first": true
+  },
+  {
+   "id": "webpki::ca-as-leaf",
+   "expected": "fail",
+   "certwhy": "fail",
+   "openssl": "fail",
+   "openssl says": "unsuitable certificate purpose",
+   "reasons": [
+    "wrong-key-use (RFC 5280 4.2.1.3): keyUsage allows only keyCertSign. A connection needs digitalSignature.",
+    "web-leaf-ca (Browser forum rules 7.1.2.7.8): basicConstraints says cA is TRUE. It must be FALSE.",
+    "web-cn (Browser forum rules 7.1.4.3): The common name is 'x509-limbo-intermediate-pathlen-None'. The names are ca.example.com.",
+    "web-purpose-missing (Browser forum rules 7.1.2.7.10): extKeyUsage is missing."
+   ],
+   "cited": [
+    "7.1.2.7.11",
+    "7.1.2.7.8"
+   ],
+   "first": false
+  },
+  {
+   "id": "online::bing.com",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "online::fastly.com",
+   "expected": "pass",
+   "certwhy": "fail",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": [
+    "serial (RFC 5280 4.1.2.2): The serial number is zero. It must be above zero."
+   ]
+  },
+  {
+   "id": "online::aws.amazon.com",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "online::docs.python.org",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "online::google.com",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "online::microsoft.com",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  },
+  {
+   "id": "online::stackoverflow.com",
+   "expected": "pass",
+   "certwhy": "pass",
+   "openssl": "pass",
+   "openssl says": "",
+   "reasons": []
+  }
+ ]
+}
