@@ -1,0 +1,12 @@
+# These are the hashes of the rules when the set-aside cases were scored.
+# Later changes: the label of the CA/Browser Forum rules, and serial number zero on a trusted root is now a note.
+# Two rules for Ed25519 keys now cite RFC 9295 and RFC 8410 section 3. What they check did not change.
+3d823d367df773438618d95f817d30a9aaba70ceeb848dee5ece9aa8dbf7d26e  cert.py
+87dd2d826cfb16dce3a985ed7a5231cdc8ebe9645440aa3fc3f435786f9c8501  checks.py
+6c1de461682769c6d2a05ccd5a81b15fa8ba2acdbecc88c1094a217db4e403f6  der.py
+fbca57cf3e3c13ffb86500c2a705fd4bd71c8103ee88a797bba945989c554e39  names.py
+7139ed6d04b1917ad6553746045a53b1def7eeed0268bf44a381c4d12da89d50  path.py
+9d5c2b12236653b6decc9b5c32252b93324e3b294143bc143399edbc1f76a06d  rules.py
+24c6f2461adda2fea02e1465478d0d07c46f03d9e0eea68aa5b90c86e1a32872  sign.py
+2026-12-31T05:27:15+05:00
+af079e0d91c6361f8cf669e2031e4f3b966ca01216d5d3b741783afc04afcc57  scripts/study.py

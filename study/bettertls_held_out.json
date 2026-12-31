@@ -1,0 +1,19 @@
+{
+ "part": "bettertls_held_out",
+ "score": {
+  "cases": 4749,
+  "should pass": 428,
+  "certwhy right": 4749,
+  "certwhy wrongly accepted": 0,
+  "certwhy wrongly refused": 0,
+  "certwhy, hard stops only right": 4537,
+  "certwhy, hard stops only wrongly accepted": 212,
+  "certwhy, hard stops only wrongly refused": 0,
+  "openssl right": 4666,
+  "openssl wrongly accepted": 34,
+  "openssl wrongly refused": 49,
+  "should fail": 4321
+ },
+ "reason": {},
+ "rows": []
+}

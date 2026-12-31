@@ -1,0 +1,19 @@
+{
+ "part": "bettertls_design",
+ "score": {
+  "cases": 4823,
+  "should fail": 4386,
+  "certwhy right": 4823,
+  "certwhy wrongly accepted": 0,
+  "certwhy wrongly refused": 0,
+  "certwhy, hard stops only right": 4617,
+  "certwhy, hard stops only wrongly accepted": 206,
+  "certwhy, hard stops only wrongly refused": 0,
+  "openssl right": 4723,
+  "openssl wrongly accepted": 37,
+  "openssl wrongly refused": 63,
+  "should pass": 437
+ },
+ "reason": {},
+ "rows": []
+}
